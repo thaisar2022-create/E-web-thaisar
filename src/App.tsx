@@ -651,16 +651,12 @@ export default function App() {
     setActiveSheet('enroll');
   };
 
-  // Navigate to course with auto-scroll to enrollment box
+  // Navigate to course details — land at the top so the course about
+  // section is seen first, with the class cards below it.
   const navigateToCourse = (courseId: 'speaking' | 'skills') => {
     setPage(courseId === 'speaking' ? 'tmm' : 'tls');
     setTimeout(() => {
-      const el = document.getElementById('enrollment-section');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 60);
   };
 
