@@ -1547,100 +1547,6 @@ export default function App() {
               </div>
             ) : null}
 
-            {/* ENROLLMENT & REGISTRATION BOX (AT THE VERY TOP) */}
-            <div id="enrollment-section" className="enroll-box">
-              <div className="section" style={{ marginTop: '8px' }}>
-                <h2>📝 သင်တန်းအပ်နှံရန် (Registration)</h2>
-                <span className="pill orange">5 Class Styles</span>
-              </div>
-              <p className="subtitle" style={{ marginBottom: '12px' }}>
-                Zoom / ရန်ကုန် / မန္တလေး / Video အတန်းများထဲမှ မိမိတက်ရောက်လိုသောပုံစံကို ရွေးချယ်ပြီး အပ်နှံနိုင်ပါတယ်။ (Zoom / ရန်ကုန် / မန္တလေးမှာ Level 1၊ Level 2 သို့မဟုတ် Level 1 + 2 ရွေးနိုင်ပါတယ်) One on One အတန်းအတွက်လည်း အချိန်ညှိနှိုင်းပြီး အပ်နိုင်ပါတယ်။
-              </p>
-
-              <div className="tmm-pricing">
-                {(
-                  [
-                    ['zoom', 'Zoom TMM', '📹', '၂၀ ရက်'],
-                    ['yangon', 'ရန်ကုန် TMM', '📍', '၂၀ ရက်'],
-                    ['mandalay', 'မန္တလေး TMM', '🏫', '၂၀ ရက်'],
-                    ['video', 'Video TMM', '▶', 'ကြာချိန် မသတ်မှတ်ရသေး'],
-                    ['oneonone', 'One on One TMM', '👤', 'အချိန်ညှိနှိုင်း'],
-                  ] as const
-                ).map(([sty, title, emoji, duration]) => {
-                  const c = courses[0];
-                  return (
-                    <article key={sty} className="tmm-price-card">
-                      <div className="class-photo no-photo" data-style-photo={sty}>
-                        {modeImages[`TMM:${sty}`] ? (
-                          <img src={modeImages[`TMM:${sty}`]} alt={title} />
-                        ) : (
-                          <div className="class-photo-placeholder" aria-hidden="true">
-                            <span className="placeholder-symbol">{emoji}</span>
-                            <strong>{title} ပုံထည့်ရန်</strong>
-                            <small>1200 × 675 px</small>
-                          </div>
-                        )}
-                      </div>
-                      <div className="tmm-price-head">
-                        <span className="style-emoji">{emoji}</span>
-                        <div>
-                          <strong>{title}</strong>
-                          <small>
-                            {duration} ·{' '}
-                            {sty === 'oneonone' ? 'အချိန်ညှိနှိုင်း' : sty === 'video' ? 'Level 1 + 2 တွဲလျက်' : 'Level 1 / Level 2 / Level 1 + 2'}
-                          </small>
-                        </div>
-                      </div>
-                      {sty === 'oneonone' ? (
-                        <div className="tmm-price-lines">
-                          <span className="promo" style={{ fontSize: '14px' }}>
-                            ဈေးနှုန်းကို form မှာ ရိုက်ထည့်ပါ
-                          </span>
-                        </div>
-                      ) : (
-                        <div className="tmm-price-lines">
-                          <span className="regular">{mmk(c.prices[sty][0])}</span>
-                          <span className="promo">{mmk(c.promo[sty])}</span>
-                          <small>Level 1 + 2 တွဲလျက်</small>
-                        </div>
-                      )}
-                      {sty !== 'video' && sty !== 'oneonone' && (
-                        <div className="tmm-level-lines">
-                          <div>
-                            <span>Level 1 သီးသန့်</span>
-                            <strong>{mmk(getLevelPrice(c, sty, 'L1').promo)}</strong>
-                          </div>
-                          <div>
-                            <span>Level 2 သီးသန့်</span>
-                            <strong>{mmk(getLevelPrice(c, sty, 'L2').promo)}</strong>
-                          </div>
-                        </div>
-                      )}
-                      <div className="tmm-price-footer">
-                        <span className="pill orange">
-                          {sty === 'oneonone' ? 'ကိုယ်တိုင် ဈေးထည့်ရန်' : sty === 'video' ? 'Promotion Price' : 'Early Bird Price'}
-                        </span>
-                        <button
-                          type="button"
-                          className="buy-sm"
-                          onClick={() => handleOpenTmmCheckout(sty)}
-                        >
-                          သင်တန်းအပ်နှံရန် →
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-
-              <div className="notice" style={{ marginTop: '14px', marginBottom: '18px' }}>
-                ✓ TMM ရဲ့ Zoom၊ ရန်ကုန်၊ မန္တလေးအတန်းတွေမှာ{' '}
-                <strong>Level 1 သီးသန့်၊ Level 2 သီးသန့် ဒါမှမဟုတ် Level 1 + Level 2 တွဲလျက်</strong>{' '}
-                ရွေးနိုင်ပါတယ်။ Video Class ကတော့ Level 1 + 2 တွဲလျက်ပါ။ Promotion ကာလနဲ့ THB
-                ဈေးနှုန်းကို ကျောင်းဘက်မှ အတည်ပြုရန် လိုအပ်ပါတယ်။
-              </div>
-            </div>
-
             {/* COURSE DETAILS & CURRICULUM */}
             <section className="tmm-intro">
               <span className="pill" style={{ background: '#ffffff2a', color: '#fff' }}>
@@ -1742,6 +1648,100 @@ export default function App() {
               DEMO ONLY — ဒီစာမျက်နှာက အသုံးပြုသူ ပေးထားတဲ့ TMM သင်ရိုးနဲ့ MMK ဈေးနှုန်းတွေကို
               အခြေခံထားတဲ့ Frontend နမူနာပါ။
             </p>
+            {/* ENROLLMENT & REGISTRATION BOX (AFTER COURSE DETAILS) */}
+            <div id="enrollment-section" className="enroll-box">
+              <div className="section" style={{ marginTop: '8px' }}>
+                <h2>📝 သင်တန်းအပ်နှံရန် (Registration)</h2>
+                <span className="pill orange">5 Class Styles</span>
+              </div>
+              <p className="subtitle" style={{ marginBottom: '12px' }}>
+                Zoom / ရန်ကုန် / မန္တလေး / Video အတန်းများထဲမှ မိမိတက်ရောက်လိုသောပုံစံကို ရွေးချယ်ပြီး အပ်နှံနိုင်ပါတယ်။ (Zoom / ရန်ကုန် / မန္တလေးမှာ Level 1၊ Level 2 သို့မဟုတ် Level 1 + 2 ရွေးနိုင်ပါတယ်) One on One အတန်းအတွက်လည်း အချိန်ညှိနှိုင်းပြီး အပ်နိုင်ပါတယ်။
+              </p>
+
+              <div className="tmm-pricing">
+                {(
+                  [
+                    ['zoom', 'Zoom TMM', '📹', '၂၀ ရက်'],
+                    ['yangon', 'ရန်ကုန် TMM', '📍', '၂၀ ရက်'],
+                    ['mandalay', 'မန္တလေး TMM', '🏫', '၂၀ ရက်'],
+                    ['video', 'Video TMM', '▶', 'ကြာချိန် မသတ်မှတ်ရသေး'],
+                    ['oneonone', 'One on One TMM', '👤', 'အချိန်ညှိနှိုင်း'],
+                  ] as const
+                ).map(([sty, title, emoji, duration]) => {
+                  const c = courses[0];
+                  return (
+                    <article key={sty} className="tmm-price-card">
+                      <div className="class-photo no-photo" data-style-photo={sty}>
+                        {modeImages[`TMM:${sty}`] ? (
+                          <img src={modeImages[`TMM:${sty}`]} alt={title} />
+                        ) : (
+                          <div className="class-photo-placeholder" aria-hidden="true">
+                            <span className="placeholder-symbol">{emoji}</span>
+                            <strong>{title} ပုံထည့်ရန်</strong>
+                            <small>1200 × 675 px</small>
+                          </div>
+                        )}
+                      </div>
+                      <div className="tmm-price-head">
+                        <span className="style-emoji">{emoji}</span>
+                        <div>
+                          <strong>{title}</strong>
+                          <small>
+                            {duration} ·{' '}
+                            {sty === 'oneonone' ? 'အချိန်ညှိနှိုင်း' : sty === 'video' ? 'Level 1 + 2 တွဲလျက်' : 'Level 1 / Level 2 / Level 1 + 2'}
+                          </small>
+                        </div>
+                      </div>
+                      {sty === 'oneonone' ? (
+                        <div className="tmm-price-lines">
+                          <span className="promo" style={{ fontSize: '14px' }}>
+                            ဈေးနှုန်းကို form မှာ ရိုက်ထည့်ပါ
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="tmm-price-lines">
+                          <span className="regular">{mmk(c.prices[sty][0])}</span>
+                          <span className="promo">{mmk(c.promo[sty])}</span>
+                          <small>Level 1 + 2 တွဲလျက်</small>
+                        </div>
+                      )}
+                      {sty !== 'video' && sty !== 'oneonone' && (
+                        <div className="tmm-level-lines">
+                          <div>
+                            <span>Level 1 သီးသန့်</span>
+                            <strong>{mmk(getLevelPrice(c, sty, 'L1').promo)}</strong>
+                          </div>
+                          <div>
+                            <span>Level 2 သီးသန့်</span>
+                            <strong>{mmk(getLevelPrice(c, sty, 'L2').promo)}</strong>
+                          </div>
+                        </div>
+                      )}
+                      <div className="tmm-price-footer">
+                        <span className="pill orange">
+                          {sty === 'oneonone' ? 'ကိုယ်တိုင် ဈေးထည့်ရန်' : sty === 'video' ? 'Promotion Price' : 'Early Bird Price'}
+                        </span>
+                        <button
+                          type="button"
+                          className="buy-sm"
+                          onClick={() => handleOpenTmmCheckout(sty)}
+                        >
+                          သင်တန်းအပ်နှံရန် →
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              <div className="notice" style={{ marginTop: '14px', marginBottom: '18px' }}>
+                ✓ TMM ရဲ့ Zoom၊ ရန်ကုန်၊ မန္တလေးအတန်းတွေမှာ{' '}
+                <strong>Level 1 သီးသန့်၊ Level 2 သီးသန့် ဒါမှမဟုတ် Level 1 + Level 2 တွဲလျက်</strong>{' '}
+                ရွေးနိုင်ပါတယ်။ Video Class ကတော့ Level 1 + 2 တွဲလျက်ပါ။ Promotion ကာလနဲ့ THB
+                ဈေးနှုန်းကို ကျောင်းဘက်မှ အတည်ပြုရန် လိုအပ်ပါတယ်။
+              </div>
+            </div>
+
           </div>
         )}
 
@@ -1766,7 +1766,95 @@ export default function App() {
               </div>
             ) : null}
 
-            {/* ENROLLMENT & REGISTRATION BOX (AT THE VERY TOP) */}
+            {/* COURSE DETAILS & CURRICULUM */}
+            <div className="tmm-note" style={{ margin: '0 0 13px' }}>
+              📌 <strong>Live Class:</strong> Level 1+2 တွဲလျက် · <strong>Video TLS:</strong> Level 1
+              သို့မဟုတ် Level 2 သီးသန့် ရွေးနိုင်ပါတယ်။
+            </div>
+
+            <section className="tls-intro">
+              <span className="pill" style={{ background: '#ffffff2a', color: '#fff' }}>
+                ထိုင်းစာကို အခြေခံမှ စနစ်တကျ
+              </span>
+              <h2>
+                ထိုင်းစာလုံးဖတ်ရေးနိုင်ဖို့မှစ၍
+                <br />
+                လက်တွေ့ပြောဆိုနိုင်သည်အထိ
+              </h2>
+              <p>
+                ထိုင်းစာအခြေခံမှစပြီး လုပ်ငန်းခွင်တွင် စနစ်တကျ ဆက်သွယ်ပြောဆိုလိုသူများအတွက် 4 Skills +
+                Grammar အတန်း ဖြစ်ပါတယ်။
+              </p>
+            </section>
+
+            <div className="section">
+              <h2>သင်ကြားပေးမည့် အခြေခံများ</h2>
+            </div>
+            <section className="tmm-panel">
+              {tlsFundamentals.map((item, i) => (
+                <div key={i} className="tmm-benefit">
+                  <span className="check-round">✓</span>
+                  <span>{item}</span>
+                </div>
+              ))}
+            </section>
+
+            <div className="section">
+              <h2>လက်တွေ့သုံး သင်ခန်းစာများ</h2>
+              <span className="pill">၉ ခေါင်းစဉ်</span>
+            </div>
+            <details className="tmm-level" open>
+              <summary>
+                <span>
+                  <strong>သင်ရိုးအကြောင်းအရာ</strong>
+                  <small>အခြေခံစကားပြောနှင့် နေ့စဉ်သုံးအကြောင်းအရာများ</small>
+                </span>
+                <span className="chevron">⌄</span>
+              </summary>
+              <ol>
+                {tlsChapters.map((ch, i) => (
+                  <li key={i}>{ch}</li>
+                ))}
+              </ol>
+            </details>
+
+            <div className="tmm-note">
+              💡 သင်ရိုးမှာ ထိုင်းစာလုံးတွေကို ရေး၊ ဖတ်တတ်စေဖို့အပြင် နမူနာဝါကျကို မိမိပြောချင်တဲ့စကားအဖြစ်
+              ပြောင်းလဲအသုံးပြုနိုင်အောင် မေးခွန်းပုံစံ၊ အငြင်းပုံစံနဲ့ လက်တွေ့သုံး Grammar ကို ရိုးရှင်းစွာ
+              သင်ကြားပေးပါတယ်။
+            </div>
+
+            <div className="section">
+              <h2>ကျောင်း၏ အာမခံချက်</h2>
+            </div>
+            <section className="tls-guarantee">
+              <div className="tls-guarantee-title">{schoolGuarantee.title}</div>
+              <ol>
+                {schoolGuarantee.rules.map((rule, idx) => (
+                  <li key={idx}>
+                    <strong>{rule.title}</strong> — {rule.desc}
+                  </li>
+                ))}
+              </ol>
+              <p>
+                အထက်ပါ (၃) ချက်လုံး ပြည့်မီပြီးမှ သတ်မှတ်ထားတဲ့ Level အလိုက် ပြော/ရေးတတ်မြောက်မှု
+                မရရှိခဲ့ပါက <strong>သင်တန်းကြေး အပြည့်ပြန်အမ်းမည်</strong> ဟု ကျောင်းက အာမခံဖော်ပြထားပါတယ်။
+              </p>
+            </section>
+
+            <div className="notice" style={{ marginTop: '13px' }}>
+              🛈 {schoolGuarantee.disclaimer}
+            </div>
+
+            <p className="smallprint">
+              Thai Language Special (TLS) — Zoom၊ ရန်ကုန်၊ မန္တလေး နှင့် Video အတန်းအားလုံးမှာ တူညီတဲ့
+              သင်တန်းအမည်ကို အသုံးပြုပါတယ်။ THB ဈေးနှုန်းနှင့် Video သင်တန်းကြာချိန်ကို မပေးထားသေးပါ။
+            </p>
+            <p className="smallprint">
+              DEMO ONLY — ဒီစာမျက်နှာဟာ ကျောင်းကပေးထားတဲ့ TLS သင်ရိုး၊ ဈေးနှုန်းနဲ့ အာမခံချက်ကို
+              အခြေခံထားတဲ့ Frontend နမူနာဖြစ်ပါတယ်။
+            </p>
+            {/* ENROLLMENT & REGISTRATION BOX (AFTER COURSE DETAILS) */}
             <div id="enrollment-section" className="enroll-box">
               <div className="section" style={{ marginTop: '8px' }}>
                 <h2>📝 သင်တန်းအပ်နှံရန် (Registration)</h2>
@@ -1859,94 +1947,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* COURSE DETAILS & CURRICULUM */}
-            <div className="tmm-note" style={{ margin: '0 0 13px' }}>
-              📌 <strong>Live Class:</strong> Level 1+2 တွဲလျက် · <strong>Video TLS:</strong> Level 1
-              သို့မဟုတ် Level 2 သီးသန့် ရွေးနိုင်ပါတယ်။
-            </div>
-
-            <section className="tls-intro">
-              <span className="pill" style={{ background: '#ffffff2a', color: '#fff' }}>
-                ထိုင်းစာကို အခြေခံမှ စနစ်တကျ
-              </span>
-              <h2>
-                ထိုင်းစာလုံးဖတ်ရေးနိုင်ဖို့မှစ၍
-                <br />
-                လက်တွေ့ပြောဆိုနိုင်သည်အထိ
-              </h2>
-              <p>
-                ထိုင်းစာအခြေခံမှစပြီး လုပ်ငန်းခွင်တွင် စနစ်တကျ ဆက်သွယ်ပြောဆိုလိုသူများအတွက် 4 Skills +
-                Grammar အတန်း ဖြစ်ပါတယ်။
-              </p>
-            </section>
-
-            <div className="section">
-              <h2>သင်ကြားပေးမည့် အခြေခံများ</h2>
-            </div>
-            <section className="tmm-panel">
-              {tlsFundamentals.map((item, i) => (
-                <div key={i} className="tmm-benefit">
-                  <span className="check-round">✓</span>
-                  <span>{item}</span>
-                </div>
-              ))}
-            </section>
-
-            <div className="section">
-              <h2>လက်တွေ့သုံး သင်ခန်းစာများ</h2>
-              <span className="pill">၉ ခေါင်းစဉ်</span>
-            </div>
-            <details className="tmm-level" open>
-              <summary>
-                <span>
-                  <strong>သင်ရိုးအကြောင်းအရာ</strong>
-                  <small>အခြေခံစကားပြောနှင့် နေ့စဉ်သုံးအကြောင်းအရာများ</small>
-                </span>
-                <span className="chevron">⌄</span>
-              </summary>
-              <ol>
-                {tlsChapters.map((ch, i) => (
-                  <li key={i}>{ch}</li>
-                ))}
-              </ol>
-            </details>
-
-            <div className="tmm-note">
-              💡 သင်ရိုးမှာ ထိုင်းစာလုံးတွေကို ရေး၊ ဖတ်တတ်စေဖို့အပြင် နမူနာဝါကျကို မိမိပြောချင်တဲ့စကားအဖြစ်
-              ပြောင်းလဲအသုံးပြုနိုင်အောင် မေးခွန်းပုံစံ၊ အငြင်းပုံစံနဲ့ လက်တွေ့သုံး Grammar ကို ရိုးရှင်းစွာ
-              သင်ကြားပေးပါတယ်။
-            </div>
-
-            <div className="section">
-              <h2>ကျောင်း၏ အာမခံချက်</h2>
-            </div>
-            <section className="tls-guarantee">
-              <div className="tls-guarantee-title">{schoolGuarantee.title}</div>
-              <ol>
-                {schoolGuarantee.rules.map((rule, idx) => (
-                  <li key={idx}>
-                    <strong>{rule.title}</strong> — {rule.desc}
-                  </li>
-                ))}
-              </ol>
-              <p>
-                အထက်ပါ (၃) ချက်လုံး ပြည့်မီပြီးမှ သတ်မှတ်ထားတဲ့ Level အလိုက် ပြော/ရေးတတ်မြောက်မှု
-                မရရှိခဲ့ပါက <strong>သင်တန်းကြေး အပြည့်ပြန်အမ်းမည်</strong> ဟု ကျောင်းက အာမခံဖော်ပြထားပါတယ်။
-              </p>
-            </section>
-
-            <div className="notice" style={{ marginTop: '13px' }}>
-              🛈 {schoolGuarantee.disclaimer}
-            </div>
-
-            <p className="smallprint">
-              Thai Language Special (TLS) — Zoom၊ ရန်ကုန်၊ မန္တလေး နှင့် Video အတန်းအားလုံးမှာ တူညီတဲ့
-              သင်တန်းအမည်ကို အသုံးပြုပါတယ်။ THB ဈေးနှုန်းနှင့် Video သင်တန်းကြာချိန်ကို မပေးထားသေးပါ။
-            </p>
-            <p className="smallprint">
-              DEMO ONLY — ဒီစာမျက်နှာဟာ ကျောင်းကပေးထားတဲ့ TLS သင်ရိုး၊ ဈေးနှုန်းနဲ့ အာမခံချက်ကို
-              အခြေခံထားတဲ့ Frontend နမူနာဖြစ်ပါတယ်။
-            </p>
           </div>
         )}
 
