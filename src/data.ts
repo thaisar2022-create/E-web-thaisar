@@ -14,7 +14,7 @@ export const courses: Course[] = [
       video: [150000, null],
       yangon: [400000, null],
       mandalay: [400000, null],
-      // One on One has no fixed price — Admin confirms schedule and price.
+      // One on One has no fixed price — the customer types the price; Admin confirms the schedule.
       oneonone: [0, null],
     },
     promo: {
@@ -53,7 +53,7 @@ export const courses: Course[] = [
       video: [200000, null],
       yangon: [600000, null],
       mandalay: [600000, null],
-      // One on One has no fixed price — Admin confirms schedule and price.
+      // One on One has no fixed price — the customer types the price; Admin confirms the schedule.
       oneonone: [0, null],
     },
     promo: {
