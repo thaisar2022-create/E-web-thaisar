@@ -14,12 +14,15 @@ export const courses: Course[] = [
       video: [150000, null],
       yangon: [400000, null],
       mandalay: [400000, null],
+      // One on One has no fixed price — Admin confirms schedule and price.
+      oneonone: [0, null],
     },
     promo: {
       zoom: 250000,
       video: 70000,
       yangon: 350000,
       mandalay: 350000,
+      oneonone: 0,
     },
     levelPrices: {
       zoom: {
@@ -50,12 +53,15 @@ export const courses: Course[] = [
       video: [200000, null],
       yangon: [600000, null],
       mandalay: [600000, null],
+      // One on One has no fixed price — Admin confirms schedule and price.
+      oneonone: [0, null],
     },
     promo: {
       zoom: 350000,
       video: 100000,
       yangon: 500000,
       mandalay: 500000,
+      oneonone: 0,
     },
     levelPrices: {
       zoom: {
@@ -187,6 +193,7 @@ export const styleNames: Record<string, string> = {
   video: 'Recorded Video Class',
   yangon: 'ရန်ကုန် အပြင်သင်တန်း',
   mandalay: 'မန္တလေး အပြင်သင်တန်း',
+  oneonone: 'One on One',
 };
 
 export const tiers = [

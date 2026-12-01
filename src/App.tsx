@@ -355,6 +355,15 @@ export default function App() {
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [phoneSaved, setPhoneSaved] = useState(false);
   const [telegramUsername, setTelegramUsername] = useState('');
+  // One on One enrollment request fields (custom schedule; Admin confirms
+  // the schedule and the price, so no payment slip is needed)
+  const [oneOnOneCount, setOneOnOneCount] = useState('1');
+  const [oneOnOneTime, setOneOnOneTime] = useState('');
+  const [oneOnOneDays, setOneOnOneDays] = useState('');
+  const [oneOnOneStart, setOneOnOneStart] = useState('');
+  const [oneOnOneEnd, setOneOnOneEnd] = useState('');
+  const [oneOnOneTeacher, setOneOnOneTeacher] = useState('');
+  const [oneOnOneIsNew, setOneOnOneIsNew] = useState<'' | 'new' | 'old'>('');
   const [addBook, setAddBook] = useState(false);
   const [delivery, setDelivery] = useState<'Myanmar' | 'Thailand'>('Myanmar');
   const [payment, setPayment] = useState<PaymentMethod>('KBZPay');
@@ -434,6 +443,7 @@ export default function App() {
   // Helper checks
   const isCash = payment === 'Cash on Delivery';
   const isWallet = payment === 'KBZPay' || payment === 'WavePay';
+  const isOneOnOne = checkoutStyle === 'oneonone';
 
   const validCustomerPhone = useMemo(() => {
     const raw = customerPhone.trim();
@@ -448,6 +458,41 @@ export default function App() {
   // Clear validation lists for Burmese error feedback
   const courseMissingFields = useMemo(() => {
     const list: string[] = [];
+    // One on One is a request form: custom schedule fields, no payment slip.
+    if (checkoutStyle === 'oneonone') {
+      const oneList: string[] = [];
+      if (!enrollName.trim() || enrollName.trim().length < 2) {
+        oneList.push('ကျောင်းသား/သူ အမည်အပြည့်အစုံ');
+      }
+      if (!validEnrollerName) {
+        oneList.push('သင်တန်းအပ်သူ အမည်');
+      }
+      if (!validCustomerPhone) {
+        oneList.push('ဆက်သွယ်ရန် ဖုန်းနံပါတ် (၈ လုံးမှ ၁၅ လုံး)');
+      }
+      if (!oneOnOneCount.trim() || Number(oneOnOneCount) < 1) {
+        oneList.push('သင်တန်းတက်မည့်သူ ဦးရေ');
+      }
+      if (!oneOnOneTime.trim()) {
+        oneList.push('သင်တန်းအချိန်');
+      }
+      if (!oneOnOneDays.trim()) {
+        oneList.push('သင်တန်းရက်');
+      }
+      if (!oneOnOneStart) {
+        oneList.push('သင်တန်းစမည့်ရက်');
+      }
+      if (!oneOnOneEnd) {
+        oneList.push('သင်တန်းဆုံးမည့်ရက်');
+      }
+      if (!oneOnOneTeacher.trim()) {
+        oneList.push('သင်တန်းဆရာ/ဆရာမ နာမည်');
+      }
+      if (!oneOnOneIsNew) {
+        oneList.push('သင်တန်းသားသစ် / သင်တန်းသားဟောင်း');
+      }
+      return oneList;
+    }
     if (!enrollName.trim() || enrollName.trim().length < 2) {
       list.push('ကျောင်းသား/သူ အမည်အပြည့်အစုံ');
     }
@@ -464,7 +509,7 @@ export default function App() {
       list.push(`${payment} ငွေလွှဲစလစ် (Screenshot)`);
     }
     return list;
-  }, [enrollName, validEnrollerName, validCustomerPhone, isCourseBookIncluded, deliveryAddress, isCash, receiptFile, receiptBase64, payment]);
+  }, [enrollName, validEnrollerName, validCustomerPhone, isCourseBookIncluded, deliveryAddress, isCash, receiptFile, receiptBase64, payment, checkoutStyle, oneOnOneCount, oneOnOneTime, oneOnOneDays, oneOnOneStart, oneOnOneEnd, oneOnOneTeacher, oneOnOneIsNew]);
 
   const canSubmitOrder = courseMissingFields.length === 0;
 
@@ -534,6 +579,16 @@ export default function App() {
   const handleOpenTmmCheckout = (style: ClassStyle) => {
     setCheckoutCourseId('speaking');
     setCheckoutStyle(style);
+    // One on One is a request form — start with a clean request.
+    if (style === 'oneonone') {
+      setOneOnOneCount('1');
+      setOneOnOneTime('');
+      setOneOnOneDays('');
+      setOneOnOneStart('');
+      setOneOnOneEnd('');
+      setOneOnOneTeacher('');
+      setOneOnOneIsNew('');
+    }
     setCheckoutLevel('Level 1 + 2');
     setEnrollName(persist.displayName && persist.displayName !== 'THAISAR Member' ? persist.displayName : '');
     setEnrollerName('');
@@ -542,7 +597,7 @@ export default function App() {
     setPhoneSaved(!!persist.profile.phone);
     setTelegramUsername(persist.profile.telegramPhone ? `@${persist.profile.telegramPhone}` : '');
     setAddBook(false);
-    setPayment('KBZPay');
+    setPayment(style === 'oneonone' ? 'Cash on Delivery' : 'KBZPay');
     setReceiptFile(null);
     setReceiptName('');
     setReceiptBase64('');
@@ -554,6 +609,16 @@ export default function App() {
   const handleOpenTlsCheckout = (style: ClassStyle) => {
     setCheckoutCourseId('skills');
     setCheckoutStyle(style);
+    // One on One is a request form — start with a clean request.
+    if (style === 'oneonone') {
+      setOneOnOneCount('1');
+      setOneOnOneTime('');
+      setOneOnOneDays('');
+      setOneOnOneStart('');
+      setOneOnOneEnd('');
+      setOneOnOneTeacher('');
+      setOneOnOneIsNew('');
+    }
     setCheckoutLevel(style === 'video' ? 'Level 1' : 'Level 1 + 2');
     setEnrollName(persist.displayName && persist.displayName !== 'THAISAR Member' ? persist.displayName : '');
     setEnrollerName('');
@@ -562,7 +627,7 @@ export default function App() {
     setPhoneSaved(!!persist.profile.phone);
     setTelegramUsername(persist.profile.telegramPhone ? `@${persist.profile.telegramPhone}` : '');
     setAddBook(false);
-    setPayment('KBZPay');
+    setPayment(style === 'oneonone' ? 'Cash on Delivery' : 'KBZPay');
     setReceiptFile(null);
     setReceiptName('');
     setReceiptBase64('');
@@ -594,9 +659,19 @@ export default function App() {
     const { total, bookAddPrice } = calculateTotals();
     const orderId = `THS-${Date.now().toString(36).toUpperCase()}`;
 
-    const label = `${selectedCourse.name} · ${checkoutLevel} · ${styleNames[checkoutStyle]} · Promotion${
-      addBook ? ' · စာအုပ်ပါ' : ''
-    }`;
+    // One on One is a custom request: the label carries the whole request so
+    // the Admin sees every detail in the orders list (no fixed price yet).
+    const oneOnOneLabel =
+      checkoutStyle === 'oneonone'
+        ? `${selectedCourse.name} · One on One · ${oneOnOneCount.trim()} ဦး · ${oneOnOneDays.trim()} ${oneOnOneTime.trim()} · ${oneOnOneStart}–${oneOnOneEnd} · ${oneOnOneTeacher.trim()} · ${
+            oneOnOneIsNew === 'new' ? 'သင်တန်းသားသစ်' : 'သင်တန်းသားဟောင်း'
+          }`
+        : '';
+    const label =
+      oneOnOneLabel ||
+      `${selectedCourse.name} · ${checkoutLevel} · ${styleNames[checkoutStyle]} · Promotion${
+        addBook ? ' · စာအုပ်ပါ' : ''
+      }`;
 
     const activeStudentName = enrollName.trim();
     const activeEnrollerName = enrollerName.trim();
@@ -773,6 +848,17 @@ export default function App() {
           `သင်တန်းအပ်သူ အမည်: ${activeEnrollerName}`,
           `အော်ဒါအမှတ်: ${orderId}`,
           `သင်တန်း/စာအုပ်: ${label}`,
+          ...(checkoutStyle === 'oneonone'
+            ? [
+                `သင်တန်းတက်မည့်သူ ဦးရေ: ${oneOnOneCount.trim()} ဦး`,
+                `သင်တန်းအချိန်: ${oneOnOneTime.trim()}`,
+                `သင်တန်းရက်: ${oneOnOneDays.trim()}`,
+                `သင်တန်းစမည့်ရက်: ${oneOnOneStart}`,
+                `သင်တန်းဆုံးမည့်ရက်: ${oneOnOneEnd}`,
+                `သင်တန်းဆရာ/ဆရာမ: ${oneOnOneTeacher.trim()}`,
+                `သင်တန်းသား: ${oneOnOneIsNew === 'new' ? 'သင်တန်းသားသစ်' : 'သင်တန်းသားဟောင်း'}`,
+              ]
+            : []),
           `ပေးချေမှုပုံစံ: ${payment} (${isCash ? 'Admin ဆက်သွယ်မည်' : 'ငွေလွှဲပြီး'})`,
           `စုစုပေါင်း ကျသင့်ငွေ: ${total.toLocaleString('en-US')} MMK`,
           `ဆက်သွယ်ရန်ဖုန်း: ${activePhone}`,
@@ -892,7 +978,9 @@ export default function App() {
       setActiveSheet('orderSuccess');
 
       notify(
-        isCash
+        checkoutStyle === 'oneonone'
+          ? 'One on One အပ်နှံခြင်း လက်ခံရရှိပါပြီ။ Admin မှ အချိန်နဲ့ ဈေးနှုန်းကို မကြာမီ ဆက်သွယ်အတည်ပြုပေးပါမယ်။'
+          : isCash
           ? 'Admin ဆက်သွယ်ရန် Order တင်ပြီးပါပြီ။ Admin မှ မကြာမီ ဆက်သွယ်ပေးပါမည်။'
           : isSupabaseConfigured
           ? 'အော်ဒါတင်ခြင်း အောင်မြင်ပါသည်! Supabase Cloud သို့ သိမ်းဆည်းပြီးပါပြီ။'
@@ -1445,10 +1533,10 @@ export default function App() {
             <div id="enrollment-section" className="enroll-box">
               <div className="section" style={{ marginTop: '8px' }}>
                 <h2>📝 သင်တန်းအပ်နှံရန် (Registration)</h2>
-                <span className="pill orange">4 Class Styles</span>
+                <span className="pill orange">5 Class Styles</span>
               </div>
               <p className="subtitle" style={{ marginBottom: '12px' }}>
-                Zoom / ရန်ကုန် / မန္တလေး / Video အတန်းများထဲမှ မိမိတက်ရောက်လိုသောပုံစံကို ရွေးချယ်ပြီး အပ်နှံနိုင်ပါတယ်။ (Zoom / ရန်ကုန် / မန္တလေးမှာ Level 1၊ Level 2 သို့မဟုတ် Level 1 + 2 ရွေးနိုင်ပါတယ်)
+                Zoom / ရန်ကုန် / မန္တလေး / Video အတန်းများထဲမှ မိမိတက်ရောက်လိုသောပုံစံကို ရွေးချယ်ပြီး အပ်နှံနိုင်ပါတယ်။ (Zoom / ရန်ကုန် / မန္တလေးမှာ Level 1၊ Level 2 သို့မဟုတ် Level 1 + 2 ရွေးနိုင်ပါတယ်) One on One အတန်းအတွက်လည်း အချိန်ညှိနှိုင်းပြီး အပ်နိုင်ပါတယ်။
               </p>
 
               <div className="tmm-pricing">
@@ -1458,6 +1546,7 @@ export default function App() {
                     ['yangon', 'ရန်ကုန် TMM', '📍', '၂၀ ရက်'],
                     ['mandalay', 'မန္တလေး TMM', '🏫', '၂၀ ရက်'],
                     ['video', 'Video TMM', '▶', 'ကြာချိန် မသတ်မှတ်ရသေး'],
+                    ['oneonone', 'One on One TMM', '👤', 'အချိန်ညှိနှိုင်း'],
                   ] as const
                 ).map(([sty, title, emoji, duration]) => {
                   const c = courses[0];
@@ -1480,16 +1569,24 @@ export default function App() {
                           <strong>{title}</strong>
                           <small>
                             {duration} ·{' '}
-                            {sty === 'video' ? 'Level 1 + 2 တွဲလျက်' : 'Level 1 / Level 2 / Level 1 + 2'}
+                            {sty === 'oneonone' ? 'အချိန်ညှိနှိုင်း' : sty === 'video' ? 'Level 1 + 2 တွဲလျက်' : 'Level 1 / Level 2 / Level 1 + 2'}
                           </small>
                         </div>
                       </div>
-                      <div className="tmm-price-lines">
-                        <span className="regular">{mmk(c.prices[sty][0])}</span>
-                        <span className="promo">{mmk(c.promo[sty])}</span>
-                        <small>Level 1 + 2 တွဲလျက်</small>
-                      </div>
-                      {sty !== 'video' && (
+                      {sty === 'oneonone' ? (
+                        <div className="tmm-price-lines">
+                          <span className="promo" style={{ fontSize: '14px' }}>
+                            ဈေးကို Admin အတည်ပြုပေးပါမယ်
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="tmm-price-lines">
+                          <span className="regular">{mmk(c.prices[sty][0])}</span>
+                          <span className="promo">{mmk(c.promo[sty])}</span>
+                          <small>Level 1 + 2 တွဲလျက်</small>
+                        </div>
+                      )}
+                      {sty !== 'video' && sty !== 'oneonone' && (
                         <div className="tmm-level-lines">
                           <div>
                             <span>Level 1 သီးသန့်</span>
@@ -1503,7 +1600,7 @@ export default function App() {
                       )}
                       <div className="tmm-price-footer">
                         <span className="pill orange">
-                          {sty === 'video' ? 'Promotion Price' : 'Early Bird Price'}
+                          {sty === 'oneonone' ? 'Admin အတည်ပြုမည်' : sty === 'video' ? 'Promotion Price' : 'Early Bird Price'}
                         </span>
                         <button
                           type="button"
@@ -1655,10 +1752,10 @@ export default function App() {
             <div id="enrollment-section" className="enroll-box">
               <div className="section" style={{ marginTop: '8px' }}>
                 <h2>📝 သင်တန်းအပ်နှံရန် (Registration)</h2>
-                <span className="pill orange">4 Class Styles</span>
+                <span className="pill orange">5 Class Styles</span>
               </div>
               <p className="subtitle" style={{ marginBottom: '12px' }}>
-                Zoom၊ ရန်ကုန်၊ မန္တလေး = Level 1 / Level 2 / Level 1 + 2 ရွေးနိုင်ပါတယ် (ရက် ၅၀)။ Video TLS = Level 1 / Level 2 ကို သီးခြားရွေးနိုင်ပါတယ်။
+                Zoom၊ ရန်ကုန်၊ မန္တလေး = Level 1 / Level 2 / Level 1 + 2 ရွေးနိုင်ပါတယ် (ရက် ၅၀)။ Video TLS = Level 1 / Level 2 ကို သီးခြားရွေးနိုင်ပါတယ်။ One on One = အချိန်ညှိနှိုင်း။
               </p>
 
               <div className="tmm-pricing">
@@ -1668,6 +1765,7 @@ export default function App() {
                     ['yangon', 'ရန်ကုန် TLS', '📍', '၅၀ ရက်'],
                     ['mandalay', 'မန္တလေး TLS', '🏫', '၅၀ ရက်'],
                     ['video', 'Video TLS', '▶', 'ကြာချိန် မသတ်မှတ်ရသေး'],
+                    ['oneonone', 'One on One TLS', '👤', 'အချိန်ညှိနှိုင်း'],
                   ] as const
                 ).map(([sty, name, emoji, duration]) => {
                   const c = courses[1];
@@ -1690,16 +1788,24 @@ export default function App() {
                           <strong>{name}</strong>
                           <small>
                             {duration} ·{' '}
-                            {sty === 'video' ? 'Level 1 / Level 2 သီးသန့်' : 'Level 1 / Level 2 / Level 1 + 2'}
+                            {sty === 'oneonone' ? 'အချိန်ညှိနှိုင်း' : sty === 'video' ? 'Level 1 / Level 2 သီးသန့်' : 'Level 1 / Level 2 / Level 1 + 2'}
                           </small>
                         </div>
                       </div>
-                      <div className="tmm-price-lines">
-                        <span className="regular">{mmk(c.prices[sty][0])}</span>
-                        <span className="promo">{mmk(c.promo[sty])}</span>
-                        <small>Level 1 + 2 တွဲလျက်</small>
-                      </div>
-                      {sty !== 'video' && (
+                      {sty === 'oneonone' ? (
+                        <div className="tmm-price-lines">
+                          <span className="promo" style={{ fontSize: '14px' }}>
+                            ဈေးကို Admin အတည်ပြုပေးပါမယ်
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="tmm-price-lines">
+                          <span className="regular">{mmk(c.prices[sty][0])}</span>
+                          <span className="promo">{mmk(c.promo[sty])}</span>
+                          <small>Level 1 + 2 တွဲလျက်</small>
+                        </div>
+                      )}
+                      {sty !== 'video' && sty !== 'oneonone' && (
                         <div className="tmm-level-lines">
                           <div>
                             <span>Level 1 သီးသန့်</span>
@@ -1713,7 +1819,7 @@ export default function App() {
                       )}
                       <div className="tmm-price-footer">
                         <span className="pill orange">
-                          {sty === 'video' ? 'Promotion' : 'Early Bird'} Price
+                          {sty === 'oneonone' ? 'Admin အတည်ပြုမည်' : sty === 'video' ? 'Promotion Price' : 'Early Bird Price'}
                         </span>
                         <button
                           type="button"
@@ -2546,7 +2652,9 @@ export default function App() {
                     {selectedCourse.name} · {styleNames[checkoutStyle]} · {checkoutLevel}
                   </strong>
                   <small>
-                    {checkoutStyle === 'video'
+                    {checkoutStyle === 'oneonone'
+                      ? 'လိုချင်တဲ့ အချိန်၊ ရက်နဲ့ ဆရာကို အောက်မှာ ဖြည့်ပေးပါ။ Admin မှ အတည်ပြုပေးပါမယ်။'
+                      : checkoutStyle === 'video'
                       ? selectedCourse.id === 'skills'
                         ? 'Level 1 သို့မဟုတ် Level 2 ကို အောက်မှာ ရွေးပါ။'
                         : 'Level 1 + Level 2 တွဲလျက် ပါဝင်ပါတယ်။'
@@ -2578,7 +2686,7 @@ export default function App() {
                   </div>
                 )}
 
-                {checkoutStyle !== 'video' && (
+                {checkoutStyle !== 'video' && checkoutStyle !== 'oneonone' && (
                   <div className="field">
                     <label>
                       သင်တန်း Level ရွေးချယ်ရန် <span className="required-star">*</span>
@@ -2670,6 +2778,114 @@ export default function App() {
                   </div>
                 </div>
 
+                {/* One on One request fields — custom schedule, no fixed price */}
+                {isOneOnOne && (
+                  <div className="enroll-form" style={{ marginTop: '12px' }}>
+                    <div className="enroll-form-title">👤 One on One အတန်း — လိုချင်တဲ့ အချိန်နဲ့ အစီအစဉ်</div>
+
+                    <div className="field">
+                      <label htmlFor="oooCount">
+                        သင်တန်းတက်မည့်သူ ဦးရေ <span className="required-star">*</span>
+                      </label>
+                      <input
+                        type="number"
+                        id="oooCount"
+                        min={1}
+                        placeholder="ဥပမာ 1"
+                        value={oneOnOneCount}
+                        onChange={(e) => setOneOnOneCount(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="field">
+                      <label htmlFor="oooTime">
+                        သင်တန်းအချိန် <span className="required-star">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="oooTime"
+                        placeholder="ဥပမာ 7:00–8:00 PM"
+                        value={oneOnOneTime}
+                        onChange={(e) => setOneOnOneTime(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="field">
+                      <label htmlFor="oooDays">
+                        သင်တန်းရက် <span className="required-star">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="oooDays"
+                        placeholder="ဥပမာ Mon, Wed, Fri"
+                        value={oneOnOneDays}
+                        onChange={(e) => setOneOnOneDays(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="field">
+                      <label htmlFor="oooStart">
+                        သင်တန်းစမည့်ရက် <span className="required-star">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        id="oooStart"
+                        value={oneOnOneStart}
+                        onChange={(e) => setOneOnOneStart(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="field">
+                      <label htmlFor="oooEnd">
+                        သင်တန်းဆုံးမည့်ရက် <span className="required-star">*</span>
+                      </label>
+                      <input
+                        type="date"
+                        id="oooEnd"
+                        value={oneOnOneEnd}
+                        onChange={(e) => setOneOnOneEnd(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="field">
+                      <label htmlFor="oooTeacher">
+                        သင်တန်းဆရာ/ဆရာမ နာမည် <span className="required-star">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="oooTeacher"
+                        placeholder="ဥပမာ Tr. Chawfah"
+                        value={oneOnOneTeacher}
+                        onChange={(e) => setOneOnOneTeacher(e.target.value)}
+                      />
+                      <small>လိုချင်တဲ့ ဆရာ/ဆရာမ ရှိရင် နာမည်ရေးပေးပါ။</small>
+                    </div>
+
+                    <div className="field">
+                      <label>
+                        သင်တန်းသား အမျိုးအစား <span className="required-star">*</span>
+                      </label>
+                      <div className="choice-row">
+                        <button
+                          type="button"
+                          className={oneOnOneIsNew === 'new' ? 'selected' : ''}
+                          onClick={() => setOneOnOneIsNew('new')}
+                        >
+                          {oneOnOneIsNew === 'new' ? '✓ ' : ''}သင်တန်းသားသစ်
+                        </button>
+                        <button
+                          type="button"
+                          className={oneOnOneIsNew === 'old' ? 'selected' : ''}
+                          onClick={() => setOneOnOneIsNew('old')}
+                        >
+                          {oneOnOneIsNew === 'old' ? '✓ ' : ''}သင်တန်းသားဟောင်း
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {!isOneOnOne && (
                 <div className="enroll-price-strip">
                   <span>သင်တန်းကြေး ({checkoutLevel})</span>
                   <span>
@@ -2681,8 +2897,10 @@ export default function App() {
                     </strong>
                   </span>
                 </div>
+                )}
 
-                {/* Optional book add-on */}
+                {/* Optional book add-on — not offered for One on One requests */}
+                {!isOneOnOne && (
                 <div className="book-addon">
                   <div className="book-addon-title">📚 သင်တန်းအပ်ရင်း စာအုပ်ပါ ဝယ်မလား?</div>
                   <p className="hint" style={{ margin: '4px 0 0' }}>
@@ -2747,9 +2965,10 @@ export default function App() {
                     </div>
                   )}
                 </div>
+                )}
 
                 {/* Order Summary */}
-                {(() => {
+                {!isOneOnOne && (() => {
                   const { price, bookAddPrice, discount, total } = calculateTotals();
                   return (
                     <div className="sum">
@@ -2777,7 +2996,8 @@ export default function App() {
                   );
                 })()}
 
-                {/* Payment Selection */}
+                {/* Payment Selection — not needed for One on One requests */}
+                {!isOneOnOne && (
                 <div className="field">
                   <label>Payment Method</label>
                   <div className="choice-row">
@@ -2799,6 +3019,7 @@ export default function App() {
                     ))}
                   </div>
                 </div>
+                )}
 
                 {isWallet && (
                   <div className="payment-account">
@@ -2827,11 +3048,23 @@ export default function App() {
 
                 {isCash ? (
                   <div className="callout-cash">
-                    📞 <strong>Cash on Delivery / Admin Contact</strong>
-                    <div>
-                      သင်တန်းကြေးသွင်းရန် Admin ဘက်မှ သင်ထည့်ထားသောဖုန်းနံပါတ်ကို ဆက်သွယ်ပေးပါမယ်ရှင့်။
-                    </div>
-                    <div>ဒီနည်းလမ်းရွေးရင် Screenshot မလိုပါ။</div>
+                    {isOneOnOne ? (
+                      <>
+                        💜 <strong>One on One အတန်း</strong>
+                        <div>
+                          Admin မှ အချိန်နဲ့ ဈေးနှုန်းကို သင်ထည့်ထားသောဖုန်းနံပါတ်ကို ဆက်သွယ်အတည်ပြုပေးပါမယ်။
+                        </div>
+                        <div>ငွေလွှဲစလစ် မလိုပါ။</div>
+                      </>
+                    ) : (
+                      <>
+                        📞 <strong>Cash on Delivery / Admin Contact</strong>
+                        <div>
+                          သင်တန်းကြေးသွင်းရန် Admin ဘက်မှ သင်ထည့်ထားသောဖုန်းနံပါတ်ကို ဆက်သွယ်ပေးပါမယ်ရှင့်။
+                        </div>
+                        <div>ဒီနည်းလမ်းရွေးရင် Screenshot မလိုပါ။</div>
+                      </>
+                    )}
                   </div>
                 ) : (
                   <div className="field">
@@ -2950,6 +3183,8 @@ export default function App() {
                       <span className="spinner" aria-hidden="true"></span>
                       <span>{uploadStatusText || 'Order တင်နေပါသည်...'}</span>
                     </>
+                  ) : isOneOnOne ? (
+                    'သင်တန်းအပ်မည်'
                   ) : isCash ? (
                     'Admin ဆက်သွယ်ရန် Order တင်မည် · ' + mmk(calculateTotals().total)
                   ) : (
@@ -3432,7 +3667,11 @@ export default function App() {
                     )}
                     <div>ဆက်သွယ်ရန်ဖုန်း: <strong>{lastSubmittedOrder.order.customerPhone}</strong></div>
                     <div>ပေးချေမှုစနစ်: <strong>{lastSubmittedOrder.order.payment}</strong></div>
-                    <div>ကျသင့်ငွေ: <strong>{Number(lastSubmittedOrder.order.total).toLocaleString('en-US')} MMK</strong></div>
+                    {lastSubmittedOrder.order.label.includes('One on One') ? (
+                      <div>ဈေးနှုန်း: <strong>Admin အတည်ပြုပေးပါမယ်</strong></div>
+                    ) : (
+                      <div>ကျသင့်ငွေ: <strong>{Number(lastSubmittedOrder.order.total).toLocaleString('en-US')} MMK</strong></div>
+                    )}
                   </div>
                 </div>
 

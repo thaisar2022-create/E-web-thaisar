@@ -10,7 +10,7 @@ export type Page =
 
 export type Currency = 'MMK' | 'THB';
 
-export type ClassStyle = 'zoom' | 'video' | 'yangon' | 'mandalay';
+export type ClassStyle = 'zoom' | 'video' | 'yangon' | 'mandalay' | 'oneonone';
 
 /** Per-level price key: L1 = Level 1 only, L2 = Level 2 only, L12 = Level 1 + 2 together. */
 export type LevelKey = 'L1' | 'L2' | 'L12';
