@@ -1473,7 +1473,7 @@ export default function App() {
                     <small>{c.id === 'speaking' ? 'TMM · SPEAKING' : 'TLS · 4 SKILLS'}</small>
                   </div>
                   <div className="item-body">
-                    <span className="pill">4 Class Styles</span>
+                    <span className="pill">5 Class Styles</span>
                     <h3 style={{ fontSize: '15px', margin: '9px 0 4px' }}>{c.name}</h3>
                     <p className="subtitle">{c.descr}</p>
                     {c.id === 'speaking' ? (
@@ -1486,6 +1486,7 @@ export default function App() {
                       <span className="tag">Video Class</span>
                       <span className="tag">Yangon</span>
                       <span className="tag">Mandalay</span>
+                      <span className="tag">One on One</span>
                     </div>
                     <div className="item-row" style={{ marginTop: '13px' }}>
                       <div>
