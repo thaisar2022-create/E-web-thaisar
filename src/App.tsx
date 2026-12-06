@@ -703,32 +703,6 @@ export default function App() {
       let supabaseSlipUrl = '';
 
       if (!isCash) {
-        // 1. Upload receipt to Supabase Storage bucket 'thaisar-uploads'
-        if (isSupabaseConfigured && supabase && receiptFile) {
-          try {
-            setUploadStatusText('စလစ်ပုံ Supabase Cloud သို့ သိမ်းဆည်းနေပါသည်...');
-            const ext = receiptFile.name.split('.').pop() || 'jpg';
-            const storagePath = `slips/${orderId}-${Date.now()}.${ext}`;
-            const { data: uploadData, error: uploadErr } = await supabase.storage
-              .from(SUPABASE_STORAGE_BUCKET)
-              .upload(storagePath, receiptFile, {
-                cacheControl: '3600',
-                upsert: true,
-              });
-
-            if (!uploadErr && uploadData) {
-              const { data: publicUrlData } = supabase.storage
-                .from(SUPABASE_STORAGE_BUCKET)
-                .getPublicUrl(storagePath);
-              supabaseSlipUrl = publicUrlData?.publicUrl || '';
-            } else if (uploadErr) {
-              console.warn('Supabase Storage notice:', uploadErr.message);
-            }
-          } catch (storageErr) {
-            console.warn('Supabase storage exception:', storageErr);
-          }
-        }
-
         // Ensure base64 representation is ready for Google Drive / Google Apps Script
         let base64Data = receiptBase64;
         if (!base64Data && receiptFile) {
@@ -749,7 +723,7 @@ export default function App() {
 
         setUploadStatusText('အော်ဒါနှင့် ငွေလွှဲစလစ် ပေးပို့နေပါသည်...');
 
-        // 2. Google Apps Script / Drive upload (optional secondary backup or main storage)
+        // 1. Google Drive (via Apps Script) is the main storage for payment slips
         if (effectiveUploadUrl && base64Data) {
           try {
             const payload = {
@@ -790,6 +764,33 @@ export default function App() {
             }
           } catch (uploadErr: any) {
             console.warn('Apps Script upload notice:', uploadErr);
+          }
+        }
+
+        // 2. Fallback only: if the Drive upload failed (or no Drive URL is configured),
+        //    keep the slip in Supabase Storage so the enrolment never loses it
+        if (!uploadedDriveUrl && isSupabaseConfigured && supabase && receiptFile) {
+          try {
+            setUploadStatusText('စလစ်ပုံ Supabase Cloud သို့ သိမ်းဆည်းနေပါသည်...');
+            const ext = receiptFile.name.split('.').pop() || 'jpg';
+            const storagePath = `slips/${orderId}-${Date.now()}.${ext}`;
+            const { data: uploadData, error: uploadErr } = await supabase.storage
+              .from(SUPABASE_STORAGE_BUCKET)
+              .upload(storagePath, receiptFile, {
+                cacheControl: '3600',
+                upsert: true,
+              });
+
+            if (!uploadErr && uploadData) {
+              const { data: publicUrlData } = supabase.storage
+                .from(SUPABASE_STORAGE_BUCKET)
+                .getPublicUrl(storagePath);
+              supabaseSlipUrl = publicUrlData?.publicUrl || '';
+            } else if (uploadErr) {
+              console.warn('Supabase Storage notice:', uploadErr.message);
+            }
+          } catch (storageErr) {
+            console.warn('Supabase storage exception:', storageErr);
           }
         }
 
