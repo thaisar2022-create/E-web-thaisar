@@ -445,6 +445,7 @@ export default function App() {
   // Helper checks
   const isCash = payment === 'Cash on Delivery';
   const isWallet = payment === 'KBZPay' || payment === 'WavePay';
+  const isThaiBank = payment === 'Thai Bank Transfer';
   const isOneOnOne = checkoutStyle === 'oneonone';
   /** One on One price typed by the customer (commas tolerated). */
   const typedOneOnOnePrice = Number(oneOnOnePrice.replace(/\D/g, '')) || 0;
@@ -3038,7 +3039,7 @@ export default function App() {
                 <div className="field">
                   <label>Payment Method</label>
                   <div className="choice-row">
-                    {(['KBZPay', 'WavePay', 'Cash on Delivery'] as PaymentMethod[]).map((m) => (
+                    {(['KBZPay', 'WavePay', 'Thai Bank Transfer', 'Cash on Delivery'] as PaymentMethod[]).map((m) => (
                       <button
                         key={m}
                         type="button"
@@ -3051,7 +3052,11 @@ export default function App() {
                           }
                         }}
                       >
-                        {m === 'Cash on Delivery' ? 'Cash on Delivery (Admin ဆက်သွယ်မည်)' : m}
+                        {m === 'Cash on Delivery'
+                          ? 'Cash on Delivery (Admin ဆက်သွယ်မည်)'
+                          : m === 'Thai Bank Transfer'
+                          ? '🇹🇭 Thai Bank (Krungsri)'
+                          : m}
                       </button>
                     ))}
                   </div>
@@ -3063,6 +3068,16 @@ export default function App() {
                     <strong>09-971806681</strong>
                     <div className="only-number">ဒီဖုန်းနံပါတ်တစ်ခုတည်းနှင့်သာ ငွေလက်ခံပါသည်။</div>
                     <div>ငွေလွှဲနံပါတ်ကို Admin က တိုက်ဆိုင်စစ်ဆေးပါမယ်။</div>
+                  </div>
+                )}
+
+                {isThaiBank && (
+                  <div className="payment-account">
+                    <div>🇹🇭 Thai Bank — Krungsri Bank</div>
+                    <div>Bank Account: <strong>3461683374</strong></div>
+                    <div>Name: <strong>Thet Su Mon</strong></div>
+                    <div className="only-number">ထိုင်းဘဏ်အကောင့်သို့ ငွေလွှဲပြီးပါက စလစ် Screenshot ထည့်ပေးပါ။</div>
+                    <div>ငွေလွှဲအချက်အလက်ကို Admin က တိုက်ဆိုင်စစ်ဆေးပါမယ်။</div>
                   </div>
                 )}
 
@@ -3131,7 +3146,7 @@ export default function App() {
                       }}
                     />
                     <small>
-                      KPay / Wave ဖြင့် ငွေလွှဲပြီးပါက Screenshot ထည့်ပါ။ (Google Drive သို့ တိုက်ရိုက် Upload လုပ်ပါမည်)
+                      KPay / Wave / Thai Bank ဖြင့် ငွေလွှဲပြီးပါက Screenshot ထည့်ပါ။ (Google Drive သို့ တိုက်ရိုက် Upload လုပ်ပါမည်)
                     </small>
 
                     {receiptPreviewUrl && (
