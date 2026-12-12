@@ -351,6 +351,7 @@ export default function App() {
   const [checkoutLevel, setCheckoutLevel] = useState<string>('Level 1 + 2');
   const [enrollName, setEnrollName] = useState('');
   const [enrollerName, setEnrollerName] = useState('');
+  const [batchNo, setBatchNo] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [phoneSaved, setPhoneSaved] = useState(false);
@@ -608,6 +609,7 @@ export default function App() {
     setCheckoutLevel('Level 1 + 2');
     setEnrollName(persist.displayName && persist.displayName !== 'THAISAR Member' ? persist.displayName : '');
     setEnrollerName('');
+    setBatchNo('');
     setCustomerPhone(persist.profile.phone || '');
     setDeliveryAddress(persist.profile.address || '');
     setPhoneSaved(!!persist.profile.phone);
@@ -639,6 +641,7 @@ export default function App() {
     setCheckoutLevel(style === 'video' ? 'Level 1' : 'Level 1 + 2');
     setEnrollName(persist.displayName && persist.displayName !== 'THAISAR Member' ? persist.displayName : '');
     setEnrollerName('');
+    setBatchNo('');
     setCustomerPhone(persist.profile.phone || '');
     setDeliveryAddress(persist.profile.address || '');
     setPhoneSaved(!!persist.profile.phone);
@@ -897,6 +900,7 @@ export default function App() {
         payment,
         studentName: activeStudentName,
         enrollerName: activeEnrollerName,
+        batchNo: batchNo.trim() || null,
         telegramUsername: telegramUsername.trim() || null,
         customerPhone: activePhone,
         createdAt: new Date().toLocaleDateString('en-GB'),
@@ -927,6 +931,7 @@ export default function App() {
             payment,
             student_name: activeStudentName,
             enroller_name: activeEnrollerName,
+            batch_no: batchNo.trim() || null,
             telegram_username: telegramUsername.trim() || null,
             customer_phone: activePhone,
             created_at: new Date().toISOString(),
@@ -988,6 +993,7 @@ export default function App() {
       setReceiptBase64('');
       setReceiptPreviewUrl('');
       setEnrollerName('');
+      setBatchNo('');
 
       // Open confirmation modal
       setActiveSheet('orderSuccess');
@@ -2296,6 +2302,12 @@ export default function App() {
                         သင်တန်းအပ်သူ: {o.enrollerName}
                       </>
                     )}
+                    {o.batchNo && (
+                      <>
+                        <br />
+                        Batch No: {o.batchNo}
+                      </>
+                    )}
                     {o.telegramUsername && (
                       <>
                         <br />
@@ -2791,6 +2803,18 @@ export default function App() {
                       onChange={(e) => setTelegramUsername(e.target.value)}
                     />
                     <small>မရှိသေးရင် မဖြည့်ဘဲ ဆက်လုပ်နိုင်ပါတယ်။</small>
+                  </div>
+
+                  <div className="field">
+                    <label htmlFor="batchNo">Batch No</label>
+                    <input
+                      type="text"
+                      id="batchNo"
+                      placeholder="ဥပမာ Batch 12"
+                      value={batchNo}
+                      onChange={(e) => setBatchNo(e.target.value)}
+                    />
+                    <small>Poster မှာ ပါတဲ့ Batch နံပါတ် ထည့်ပေးပါ။ မသိရင် မဖြည့်ဘဲ ဆက်လုပ်နိုင်ပါတယ်။</small>
                   </div>
                 </div>
 
@@ -3716,6 +3740,9 @@ export default function App() {
                     )}
                     {lastSubmittedOrder.order.enrollerName && (
                       <div>သင်တန်းအပ်သူ: <strong>{lastSubmittedOrder.order.enrollerName}</strong></div>
+                    )}
+                    {lastSubmittedOrder.order.batchNo && (
+                      <div>Batch No: <strong>{lastSubmittedOrder.order.batchNo}</strong></div>
                     )}
                     <div>ဆက်သွယ်ရန်ဖုန်း: <strong>{lastSubmittedOrder.order.customerPhone}</strong></div>
                     <div>ပေးချေမှုစနစ်: <strong>{lastSubmittedOrder.order.payment}</strong></div>

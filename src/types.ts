@@ -85,6 +85,7 @@ export interface Order {
   payment: PaymentMethod;
   studentName?: string | null;
   enrollerName?: string | null;
+  batchNo?: string | null;
   telegramUsername?: string | null;
   customerPhone: string;
   createdAt: string;
