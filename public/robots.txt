@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://registration.thaisar.org/sitemap.xml

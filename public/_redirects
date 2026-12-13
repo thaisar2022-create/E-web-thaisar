@@ -1,0 +1,6 @@
+# Static files first: make sure the SPA fallback never shadows these.
+/sitemap.xml /sitemap.xml 200
+/robots.txt /robots.txt 200
+# SPA fallback: serve index.html for app routes. Static files that exist
+# in dist (sitemap.xml, robots.txt, assets) are served as files first.
+/* /index.html 200
