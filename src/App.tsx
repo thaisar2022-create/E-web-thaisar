@@ -1464,6 +1464,12 @@ export default function App() {
               ဖော်ပြထားပါတယ်။ Promotion သက်တမ်း၊ THB ဈေးနှုန်း၊ အာမခံချက်အသေးစိတ်ကို Live မတင်ခင်
               အတည်ပြုရန် လိုအပ်ပါတယ်။
             </p>
+            <p className="smallprint">
+              ကျောင်းအကြောင်း အသေးစိတ် ကြည့်ရန်:{' '}
+              <a href="https://profile.thaisar.org/" target="_blank" rel="noreferrer">
+                profile.thaisar.org
+              </a>
+            </p>
           </div>
         )}
 
@@ -2031,7 +2037,9 @@ export default function App() {
               <button
                 className={`free-option ${freeMode === 'app' ? 'active' : ''}`}
                 type="button"
-                onClick={() => setFreeMode('app')}
+                onClick={() =>
+                  window.open('https://speaking.thaisar.org/', '_blank', 'noopener,noreferrer')
+                }
                 aria-pressed={freeMode === 'app'}
               >
                 <span className="free-icon">📱</span>
