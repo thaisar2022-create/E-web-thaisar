@@ -79,6 +79,30 @@ export const courses: Course[] = [
     },
     bookPrices: { L1: 30000, L2: 15000 },
   },
+  {
+    id: 'burmese',
+    name: 'ထိုင်းလူမျိုးများအတွက် မြန်မာစကားသင်တန်း',
+    english: 'Burmese Language for Thai Nationals · Basic · One on One',
+    thai: 'MM',
+    cover: '',
+    descr: 'မြန်မာလုပ်သားများနှင့် လုပ်ငန်းခွင်အဆင်ပြေစေရန် ထိုင်းလူမျိုး မန်နေဂျာ၊ တာဝန်ရှိသူများနှင့် လုပ်ငန်းရှင်များအတွက် မြန်မာစကား အခြေခံ One on One သီးသန့် သင်ကြားပေးသော သင်တန်းဖြစ်ပါသည်။',
+    eligible: false,
+    prices: {
+      zoom: [0, null],
+      video: [0, null],
+      yangon: [0, null],
+      mandalay: [0, null],
+      // One on One only — no fixed price, the customer types the price; Admin confirms the schedule.
+      oneonone: [0, null],
+    },
+    promo: {
+      zoom: 0,
+      video: 0,
+      yangon: 0,
+      mandalay: 0,
+      oneonone: 0,
+    },
+  },
 ];
 
 export const books: Book[] = [

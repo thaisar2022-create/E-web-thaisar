@@ -27,7 +27,7 @@ export type PaymentMethod =
   | 'Thai Bank Transfer';
 
 export interface Course {
-  id: 'speaking' | 'skills';
+  id: 'speaking' | 'skills' | 'burmese';
   name: string;
   english: string;
   thai: string;
@@ -119,7 +119,7 @@ export interface AppDocument {
   fileType: 'PDF' | 'DOC' | 'IMG';
   fileSize: string;
   updatedAt: string;
-  courseId?: 'speaking' | 'skills' | 'book' | 'general';
+  courseId?: 'speaking' | 'skills' | 'burmese' | 'book' | 'general';
   orderId?: string;
   driveFileUrl?: string;
   description: string;

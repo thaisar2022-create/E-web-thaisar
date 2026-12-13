@@ -60,7 +60,7 @@ export default function App() {
   const [page, setPage] = useState<Page>('home');
   const [currency, setCurrency] = useState<Currency>('MMK');
   const [search, setSearch] = useState('');
-  const [courseFilter, setCourseFilter] = useState<'all' | 'speaking' | 'skills'>('all');
+  const [courseFilter, setCourseFilter] = useState<'all' | 'speaking' | 'skills' | 'burmese'>('all');
   const [freeMode, setFreeMode] = useState<'video' | 'app'>('video');
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [showTrans, setShowTrans] = useState(true);
@@ -346,7 +346,7 @@ export default function App() {
 
   // Checkout State (course enrollment only — the standalone book is no
   // longer sold on its own; books are only a registration add-on now)
-  const [checkoutCourseId, setCheckoutCourseId] = useState<'speaking' | 'skills'>('speaking');
+  const [checkoutCourseId, setCheckoutCourseId] = useState<'speaking' | 'skills' | 'burmese'>('speaking');
   const [checkoutStyle, setCheckoutStyle] = useState<ClassStyle>('zoom');
   const [checkoutLevel, setCheckoutLevel] = useState<string>('Level 1 + 2');
   const [enrollName, setEnrollName] = useState('');
@@ -655,9 +655,45 @@ export default function App() {
     setActiveSheet('enroll');
   };
 
+  // Open Checkout for the Burmese course (One on One only — same request
+  // form as TMM/TLS One on One, customer types the price).
+  const handleOpenBurmeseCheckout = () => {
+    setCheckoutCourseId('burmese');
+    setCheckoutStyle('oneonone');
+    setOneOnOneCount('1');
+    setOneOnOneTime('');
+    setOneOnOneDays('');
+    setOneOnOneStart('');
+    setOneOnOneEnd('');
+    setOneOnOneTeacher('');
+    setOneOnOneIsNew('');
+    setOneOnOnePrice('');
+    setCheckoutLevel('Level 1 + 2');
+    setEnrollName(persist.displayName && persist.displayName !== 'THAISAR Member' ? persist.displayName : '');
+    setEnrollerName('');
+    setBatchNo('');
+    setCustomerPhone(persist.profile.phone || '');
+    setDeliveryAddress(persist.profile.address || '');
+    setPhoneSaved(!!persist.profile.phone);
+    setTelegramUsername(persist.profile.telegramPhone ? `@${persist.profile.telegramPhone}` : '');
+    setAddBook(false);
+    setPayment('Cash on Delivery');
+    setReceiptFile(null);
+    setReceiptName('');
+    setReceiptBase64('');
+    setReceiptPreviewUrl('');
+    setActiveSheet('enroll');
+  };
+
   // Navigate to course details — land at the top so the course about
   // section is seen first, with the class cards below it.
-  const navigateToCourse = (courseId: 'speaking' | 'skills') => {
+  // The Burmese course is One on One only, so its card opens the
+  // enrolment request form directly.
+  const navigateToCourse = (courseId: 'speaking' | 'skills' | 'burmese') => {
+    if (courseId === 'burmese') {
+      handleOpenBurmeseCheckout();
+      return;
+    }
     setPage(courseId === 'speaking' ? 'tmm' : 'tls');
     setTimeout(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1391,9 +1427,9 @@ export default function App() {
                     {c.imageUrl ? <img className="cover-img" src={c.imageUrl} alt="" /> : null}
                     <div className="ring" />
                     <span className="thai" style={{ fontFamily: 'system-ui, sans-serif' }}>
-                      {c.id === 'speaking' ? 'TMM' : 'TLS'}
+                      {c.id === 'speaking' ? 'TMM' : c.id === 'skills' ? 'TLS' : 'MM'}
                     </span>
-                    <small>{c.id === 'speaking' ? 'TMM · SPEAKING' : 'TLS · 4 SKILLS'}</small>
+                    <small>{c.id === 'speaking' ? 'TMM · SPEAKING' : c.id === 'skills' ? 'TLS · 4 SKILLS' : 'BURMESE · ONE ON ONE'}</small>
                   </div>
                   <div className="item-body">
                     <strong>{c.name}</strong>
@@ -1401,9 +1437,9 @@ export default function App() {
                     <div className="item-row">
                       <div>
                         <div className="price">
-                          <span>{mmk(Math.min(...Object.values(c.promo)))}</span>
+                          <span>{Object.values(c.promo).some((v) => v > 0) ? mmk(Math.min(...Object.values(c.promo).filter((v) => v > 0))) : 'အချိန်ညှိနှိုင်း'}</span>
                         </div>
-                        <div className="price-muted">Promotion Price မှ စတင်</div>
+                        <div className="price-muted">{Object.values(c.promo).some((v) => v > 0) ? 'Promotion Price မှ စတင်' : 'One on One · ဈေးနှုန်း ကိုယ်တိုင်ထည့်ရန်'}</div>
                       </div>
                       <button
                         type="button"
@@ -1475,6 +1511,13 @@ export default function App() {
               >
                 အရေး / အဖတ် / အပြော
               </button>
+              <button
+                type="button"
+                className={courseFilter === 'burmese' ? 'active' : ''}
+                onClick={() => setCourseFilter('burmese')}
+              >
+                မြန်မာစကား (ထိုင်းလူမျိုးအတွက်)
+              </button>
             </div>
 
             {courses
@@ -1489,32 +1532,40 @@ export default function App() {
                     {c.imageUrl ? <img className="cover-img" src={c.imageUrl} alt="" /> : null}
                     <div className="ring" />
                     <span className="thai" style={{ fontFamily: 'system-ui, sans-serif' }}>
-                      {c.id === 'speaking' ? 'TMM' : 'TLS'}
+                      {c.id === 'speaking' ? 'TMM' : c.id === 'skills' ? 'TLS' : 'MM'}
                     </span>
-                    <small>{c.id === 'speaking' ? 'TMM · SPEAKING' : 'TLS · 4 SKILLS'}</small>
+                    <small>{c.id === 'speaking' ? 'TMM · SPEAKING' : c.id === 'skills' ? 'TLS · 4 SKILLS' : 'BURMESE · ONE ON ONE'}</small>
                   </div>
                   <div className="item-body">
-                    <span className="pill">5 Class Styles</span>
+                    <span className="pill">{c.id === 'burmese' ? 'One on One' : '5 Class Styles'}</span>
                     <h3 style={{ fontSize: '15px', margin: '9px 0 4px' }}>{c.name}</h3>
                     <p className="subtitle">{c.descr}</p>
                     {c.id === 'speaking' ? (
                       <div className="pill orange">Level 1 + 2 တွဲလျက် · Beginner</div>
-                    ) : (
+                    ) : c.id === 'skills' ? (
                       <div className="pill orange">Live: Level 1+2 တွဲလျက် · Video: ခွဲထားမယ်</div>
+                    ) : (
+                      <div className="pill orange">အခြေခံ · One on One သီးသန့်</div>
                     )}
                     <div className="tags">
-                      <span className="tag">Zoom</span>
-                      <span className="tag">Video Class</span>
-                      <span className="tag">Yangon</span>
-                      <span className="tag">Mandalay</span>
-                      <span className="tag">One on One</span>
+                      {c.id === 'burmese' ? (
+                        <span className="tag">One on One</span>
+                      ) : (
+                        <>
+                          <span className="tag">Zoom</span>
+                          <span className="tag">Video Class</span>
+                          <span className="tag">Yangon</span>
+                          <span className="tag">Mandalay</span>
+                          <span className="tag">One on One</span>
+                        </>
+                      )}
                     </div>
                     <div className="item-row" style={{ marginTop: '13px' }}>
                       <div>
                         <div className="price">
-                          <span>{mmk(Math.min(...Object.values(c.promo)))}</span>
+                          <span>{Object.values(c.promo).some((v) => v > 0) ? mmk(Math.min(...Object.values(c.promo).filter((v) => v > 0))) : 'အချိန်ညှိနှိုင်း'}</span>
                         </div>
-                        <div className="price-muted">Promotion Price မှ စတင်</div>
+                        <div className="price-muted">{Object.values(c.promo).some((v) => v > 0) ? 'Promotion Price မှ စတင်' : 'One on One · ဈေးနှုန်း ကိုယ်တိုင်ထည့်ရန်'}</div>
                       </div>
                       <button
                         className="main-btn"
