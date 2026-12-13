@@ -2085,10 +2085,20 @@ export default function App() {
                     </button>
                   </div>
                 </div>
-                <div className="notice" style={{ marginTop: '12px' }}>
-                  Full Free Learning App ကို နောက်မှ ချိတ်ဆက်ပါမယ်။ ယခု Flashcards က Demo
-                  နမူနာသာဖြစ်ပါတယ်။
-                </div>
+                <a
+                  className="main-btn"
+                  href="https://speaking.thaisar.org/"
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    display: 'block',
+                    textAlign: 'center',
+                    textDecoration: 'none',
+                    marginTop: '12px',
+                  }}
+                >
+                  အခမဲ့ ထိုင်းစကားပြော လေ့ကျင့်ရန် →
+                </a>
               </div>
             )}
           </div>
